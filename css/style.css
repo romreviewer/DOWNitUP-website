@@ -1015,6 +1015,18 @@ a {
     font-size: 1.1rem;
 }
 
+.download-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.download-options .text-link {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
 .download-card {
     width: 100%;
     padding: 24px 30px;

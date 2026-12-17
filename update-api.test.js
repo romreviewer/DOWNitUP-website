@@ -114,15 +114,55 @@ test('handles the documented endpoint shape', () => {
   assert.equal(result.body.update_available, true);
   assert.equal(result.body.latest_version_code, 2);
   assert.equal(result.body.latest_version_name, '1.0.1');
+  assert.equal(result.body.download_url, 'https://downitup.com/download-mac');
 });
 
-test('handles the default release version when no environment overrides are provided', () => {
-  const url = new URL('https://downitup.com/checkupdate/downitup/desktop?version_code=0&version_name=0.9.0&platform=macos&arch=arm64&debug=false');
-  const result = handleUpdateRequest(url, {});
+function requestDefaultRelease(platform, versionCode, versionName, arch = 'x64') {
+  const url = new URL('https://downitup.com/checkupdate/downitup/desktop');
+  url.search = new URLSearchParams({
+    version_code: versionCode,
+    version_name: versionName,
+    platform,
+    arch,
+    debug: 'false'
+  });
+  return handleUpdateRequest(url, {});
+}
+
+test('offers the macOS release to an older Mac client', () => {
+  const result = requestDefaultRelease('macos', 2, '1.0.1', 'arm64');
 
   assert.equal(result.status, 200);
   assert.equal(result.body.update_available, true);
-  assert.equal(result.body.latest_version_code, 5);
-  assert.equal(result.body.latest_version_name, '1.2.0');
+  assert.equal(result.body.latest_version_code, 4);
+  assert.equal(result.body.latest_version_name, '1.1.0');
+  assert.equal(result.body.download_url, 'https://downitup.com/download-mac');
+  assert.match(result.body.release_notes_url, /\/tag\/v1\.1\.0$/);
+  assert.equal(result.body.published_at, '2026-09-27T06:15:18Z');
+});
+
+test('does not prompt a Mac client already on build 4', () => {
+  const result = requestDefaultRelease('macos', 4, '1.1.0');
+
+  assert.equal(result.status, 200);
+  assert.equal(result.body.update_available, false);
+  assert.equal(result.body.latest_version_code, 4);
+  assert.equal(result.body.message, '');
+});
+
+test('serves build 5 for Windows and Linux and retains the Windows fallback', () => {
+  for (const [platform, downloadPage] of [
+    ['windows', 'download-windows'],
+    ['linux', 'download-linux'],
+    ['unknown', 'download-windows']
+  ]) {
+    const result = requestDefaultRelease(platform, 4, '1.1.0');
+
+    assert.equal(result.status, 200, platform);
+    assert.equal(result.body.update_available, true, platform);
+    assert.equal(result.body.latest_version_code, 5, platform);
+    assert.equal(result.body.latest_version_name, '1.2.0', platform);
+    assert.equal(result.body.download_url, `https://downitup.com/${downloadPage}`, platform);
+  }
 });
 

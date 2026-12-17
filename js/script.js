@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </svg>
                 Download for macOS
             `;
-            heroVersionText.textContent = 'v1.0.1 is available for macOS. Also available on Windows & Android.';
+            heroVersionText.textContent = 'v1.1.0 is available for macOS. Also available on Windows & Android.';
         } else if (os === 'android') {
             const fallbackVersion = '1.11.0';
             heroVersionText.textContent = `v${fallbackVersion} is available on Google Play. Also available on Windows & macOS.`;

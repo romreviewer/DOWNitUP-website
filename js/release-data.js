@@ -16,10 +16,13 @@ async function applyReleaseData() {
         for (const container of containers) {
             const release = manifest.platforms[container.dataset.releasePlatform];
             if (!release) continue;
-            const requestedFormat = container.dataset.releaseFormat;
-            const artifact = requestedFormat
-                ? release.artifacts?.find((item) => item.format.toLowerCase() === requestedFormat.toLowerCase())
-                : release.artifacts?.[0];
+            const requestedFormat = container.dataset.releaseFormat?.toLowerCase();
+            const requestedArchitecture = container.dataset.releaseArchitecture;
+            const artifact = release.artifacts?.find((item) =>
+                (!requestedFormat || item.format.toLowerCase() === requestedFormat) &&
+                (!requestedArchitecture || item.architecture === requestedArchitecture)
+            );
+            if ((requestedFormat || requestedArchitecture) && !artifact) continue;
 
             container.querySelectorAll('[data-release-version]').forEach((node) => { node.textContent = release.version; });
             container.querySelectorAll('[data-release-status]').forEach((node) => { node.textContent = release.status; });

@@ -2,37 +2,33 @@
 
 const releaseManifest = require('./releases.json');
 
-const desktopManifest = releaseManifest.platforms.windows;
+const DOWNLOAD_PAGES = {
+  windows: '/download-windows',
+  macos: '/download-mac',
+  linux: '/download-linux'
+};
 
-const DEFAULT_RELEASE = Object.freeze({
-  versionCode: desktopManifest.versionCode,
-  versionName: desktopManifest.version,
-  title: 'Update available',
-  message: `DOWNitUP ${desktopManifest.version} is available. Download the latest version from the website.`,
-  downloadUrl: 'https://downitup.com/download-windows',
-  releaseNotesUrl: desktopManifest.releaseNotesUrl,
-  publishedAt: desktopManifest.releaseDate
-});
-
-const PLATFORMS = new Set(['macos', 'windows', 'linux', 'unknown']);
+const PLATFORMS = new Set([...Object.keys(DOWNLOAD_PAGES), 'unknown']);
 const ARCHITECTURES = new Set(['arm64', 'x64', 'armv7', 'unknown']);
 const BOOLEAN_VALUES = new Set(['true', 'false']);
 
-function getDesktopRelease(env = process.env) {
+function getDesktopRelease(env = process.env, platform = 'windows') {
+  const releasePlatform = Object.hasOwn(DOWNLOAD_PAGES, platform) ? platform : 'windows';
+  const release = releaseManifest.platforms[releasePlatform];
   const versionCode = Number.parseInt(env.DESKTOP_LATEST_VERSION_CODE || '', 10);
-  const versionName = env.DESKTOP_LATEST_VERSION_NAME || DEFAULT_RELEASE.versionName;
+  const versionName = env.DESKTOP_LATEST_VERSION_NAME || release.version;
 
   return {
     versionCode: Number.isSafeInteger(versionCode) && versionCode >= 0
       ? versionCode
-      : DEFAULT_RELEASE.versionCode,
+      : release.versionCode,
     versionName,
-    title: env.DESKTOP_UPDATE_TITLE || DEFAULT_RELEASE.title,
+    title: env.DESKTOP_UPDATE_TITLE || 'Update available',
     message: env.DESKTOP_UPDATE_MESSAGE
       || `DOWNitUP ${versionName} is available. Download the latest version from the website.`,
-    downloadUrl: env.DESKTOP_DOWNLOAD_URL || DEFAULT_RELEASE.downloadUrl,
-    releaseNotesUrl: env.DESKTOP_RELEASE_NOTES_URL || DEFAULT_RELEASE.releaseNotesUrl,
-    publishedAt: env.DESKTOP_RELEASE_PUBLISHED_AT || DEFAULT_RELEASE.publishedAt
+    downloadUrl: env.DESKTOP_DOWNLOAD_URL || `https://downitup.com${DOWNLOAD_PAGES[releasePlatform]}`,
+    releaseNotesUrl: env.DESKTOP_RELEASE_NOTES_URL || release.releaseNotesUrl,
+    publishedAt: env.DESKTOP_RELEASE_PUBLISHED_AT || release.releaseDate
   };
 }
 
@@ -108,9 +104,10 @@ function handleUpdateRequest(url, env = process.env) {
     };
   }
 
+  const { versionCode, platform } = validation.value;
   return {
     status: 200,
-    body: buildUpdateResponse(validation.value.versionCode, getDesktopRelease(env))
+    body: buildUpdateResponse(versionCode, getDesktopRelease(env, platform))
   };
 }
 

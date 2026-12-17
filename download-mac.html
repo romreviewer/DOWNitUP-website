@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://downitup.com/download-mac">
     <meta property="og:image" content="https://downitup.com/assets/app_icon.png">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"DOWNitUP for macOS","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 11 or later","url":"https://downitup.com/download-mac","downloadUrl":"https://github.com/romreviewer/DOWNitUP-Desktop-releases/releases/download/v1.0.1/DOWNitUP-1.0.1.dmg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Beta download manager for macOS with direct downloads, torrents, resume support and up to 16 parallel connections."}
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"DOWNitUP for macOS","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 11 or later","softwareVersion":"1.1.0","url":"https://downitup.com/download-mac","downloadUrl":["https://github.com/romreviewer/DOWNitUP-Desktop-releases/releases/download/v1.1.0/DOWNitUP-1.1.0-macos-arm64.dmg","https://github.com/romreviewer/DOWNitUP-Desktop-releases/releases/download/v1.1.0/DOWNitUP-1.1.0-macos-x64.dmg"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Beta download manager for macOS with direct downloads, torrents, resume support and up to 16 parallel connections."}
     </script>
     <meta name="google-adsense-account" content="ca-pub-1963707717069953">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1963707717069953"
@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261218">
     <link rel="icon" type="image/png" href="assets/app_icon.png">
     <link rel="apple-touch-icon" href="favicon_io/apple-touch-icon.png">
     <link rel="manifest" href="favicon_io/site.webmanifest">
@@ -64,34 +64,28 @@
 
         <div class="download-page-container">
             <div class="download-header">
-                <h1>Starting your <span class="text-gradient">macOS Download</span></h1>
-                <p>Beta release with direct downloads, torrents, resume support, and up to 16 parallel connections.</p>
+                <h1>Download DOWNitUP for <span class="text-gradient">macOS</span></h1>
+                <p>Open Apple menu → About This Mac to check which installer you need. An Apple chip uses the Apple Silicon installer. An Intel processor uses the Intel installer.</p>
             </div>
 
-            <!-- Countdown / Card -->
-            <div class="download-card glass-panel" data-release-platform="macos" data-release-format="DMG">
-                <div class="countdown-container">
-                    <div class="countdown-number" id="countdown-number">5</div>
-                    <div class="countdown-text" id="countdown-text">Downloading starting in 5 seconds...</div>
-                    <div class="countdown-bar">
-                        <div class="countdown-bar-fill" id="countdown-fill" style="width: 100%;"></div>
+            <div class="download-options">
+                <div class="download-card glass-panel" data-release-platform="macos" data-release-format="DMG" data-release-architecture="arm64">
+                    <a href="https://github.com/romreviewer/DOWNitUP-Desktop-releases/releases/download/v1.1.0/DOWNitUP-1.1.0-macos-arm64.dmg"
+                        class="btn btn-glow" data-release-link>Download for Apple Silicon</a>
+                    <div class="artifact-details">
+                        Version <span data-release-version>1.1.0</span> beta · <span data-release-size>134.7 MB</span> · SHA-256
+                        <code data-release-sha256>115bc62f593176a1d50a7b32f28125b595f87be76e318072a0db3711ac5468bd</code>
                     </div>
                 </div>
-                <p class="manual-download-text">
-                    If your download didn't start automatically, please 
-                    <a href="https://github.com/romreviewer/DOWNitUP-Desktop-releases/releases/download/v1.0.1/DOWNitUP-1.0.1.dmg" id="manual-link" data-release-link>click here to download manually</a>.
-                </p>
-                <div class="artifact-details">Version <span data-release-version>1.0.1</span> beta · <span data-release-size>133.5 MB</span> · SHA-256<code data-release-sha256>72ff21ff4840e5d5558620284f8fca766262ac1b8a41726ed2cfacc42d0b5dc5</code></div>
-                <div style="margin-top: 4px;">
-                    <a href="#instructions" class="btn btn-secondary btn-small" style="font-size: 0.85rem; padding: 8px 16px; border-radius: 8px;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                        </svg>
-                        Unable to install? View Guide
-                    </a>
+                <div class="download-card glass-panel" data-release-platform="macos" data-release-format="DMG" data-release-architecture="x64">
+                    <a href="https://github.com/romreviewer/DOWNitUP-Desktop-releases/releases/download/v1.1.0/DOWNitUP-1.1.0-macos-x64.dmg"
+                        class="btn btn-glow" data-release-link>Download for Intel</a>
+                    <div class="artifact-details">
+                        Version <span data-release-version>1.1.0</span> beta · <span data-release-size>136.0 MB</span> · SHA-256
+                        <code data-release-sha256>20002925f8e21472a44992e1e4be7c4bceb19264e13a2c4ce24c29b233cb2d60</code>
+                    </div>
                 </div>
+                <a href="#instructions" class="text-link">View the installation guide</a>
             </div>
 
             <!-- Notice Box -->
@@ -117,7 +111,7 @@
                         <div class="step-badge">1</div>
                         <div class="step-details">
                             <h4>Open the installer</h4>
-                            <p>Locate the downloaded <span class="step-highlight">DOWNitUP-1.0.1.dmg</span> file in your Downloads folder and double-click to open it.</p>
+                            <p>Find the DOWNitUP <span class="step-highlight">.dmg</span> file in your Downloads folder and double-click it.</p>
                         </div>
                     </div>
                     
@@ -208,8 +202,8 @@
                     <div class="step-card glass-panel">
                         <div class="step-badge">2</div>
                         <div class="step-details">
-                            <h4>Apple Silicon or Intel?</h4>
-                            <p>No need to choose. The <span class="step-highlight">DMG linked above</span> is the only macOS build and runs on both Apple Silicon and Intel Macs.</p>
+                            <h4>Installer won't open on this Mac?</h4>
+                            <p>Check the filename. The Apple Silicon installer ends in <span class="step-highlight">-arm64.dmg</span> and the Intel installer ends in <span class="step-highlight">-x64.dmg</span>.</p>
                         </div>
                     </div>
 
@@ -269,33 +263,9 @@
         </div>
     </footer>
 
-    <script src="/js/release-data.js"></script>
-    <!-- Countdown & Nav Script -->
+    <script src="/js/release-data.js?v=20261218"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const countdownNumberEl = document.getElementById('countdown-number');
-            const countdownTextEl = document.getElementById('countdown-text');
-            const countdownFillEl = document.getElementById('countdown-fill');
-            const manualLink = document.getElementById('manual-link');
-            
-            let timeLeft = 5;
-            const countdownInterval = setInterval(() => {
-                timeLeft--;
-                if (timeLeft >= 0) {
-                    countdownNumberEl.textContent = timeLeft;
-                    countdownTextEl.textContent = `Downloading starting in ${timeLeft} seconds...`;
-                    countdownFillEl.style.width = `${(timeLeft / 5) * 100}%`;
-                }
-
-                if (timeLeft === 0) {
-                    clearInterval(countdownInterval);
-                    countdownTextEl.textContent = 'Your download has started!';
-                    // Trigger download
-                    window.location.href = manualLink.href;
-                }
-            }, 1000);
-
-            // Mobile menu logic
             const mobileToggle = document.querySelector('.mobile-toggle');
             const navLinks = document.querySelector('.nav-links');
 

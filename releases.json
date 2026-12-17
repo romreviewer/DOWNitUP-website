@@ -28,19 +28,26 @@
     },
     "macos": {
       "status": "beta",
-      "versionCode": 2,
-      "version": "1.0.1",
-      "releaseDate": "2026-08-02T20:28:48Z",
+      "versionCode": 4,
+      "version": "1.1.0",
+      "releaseDate": "2026-09-27T06:15:18Z",
       "minimumSystem": "macOS 11+ (Apple Silicon and Intel)",
       "monetization": "Free and ad-free",
-      "releaseNotesUrl": "https://github.com/romreviewer/DOWNitUP-Desktop-releases/releases/tag/v1.0.1",
+      "releaseNotesUrl": "https://github.com/romreviewer/DOWNitUP-Desktop-releases/releases/tag/v1.1.0",
       "artifacts": [
         {
           "format": "DMG",
-          "architecture": "universal",
-          "url": "https://github.com/romreviewer/DOWNitUP-Desktop-releases/releases/download/v1.0.1/DOWNitUP-1.0.1.dmg",
-          "sizeBytes": 133452919,
-          "sha256": "72ff21ff4840e5d5558620284f8fca766262ac1b8a41726ed2cfacc42d0b5dc5"
+          "architecture": "arm64",
+          "url": "https://github.com/romreviewer/DOWNitUP-Desktop-releases/releases/download/v1.1.0/DOWNitUP-1.1.0-macos-arm64.dmg",
+          "sizeBytes": 134674129,
+          "sha256": "115bc62f593176a1d50a7b32f28125b595f87be76e318072a0db3711ac5468bd"
+        },
+        {
+          "format": "DMG",
+          "architecture": "x64",
+          "url": "https://github.com/romreviewer/DOWNitUP-Desktop-releases/releases/download/v1.1.0/DOWNitUP-1.1.0-macos-x64.dmg",
+          "sizeBytes": 135970768,
+          "sha256": "20002925f8e21472a44992e1e4be7c4bceb19264e13a2c4ce24c29b233cb2d60"
         }
       ]
     },
