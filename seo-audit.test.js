@@ -154,3 +154,44 @@ test('local server redirects duplicate URL forms', () => {
   assert.equal(wwwResponse.statusCode, 301);
   assert.equal(wwwResponse.headers.Location, 'https://downitup.com/help?source=test');
 });
+
+test('every public page loads the analytics consent script once', () => {
+  for (const url of sitemapEntries()) {
+    const html = fs.readFileSync(fileForUrl(url), 'utf8');
+    assert.equal(html.split('src="/js/analytics.js"').length, 2, url);
+  }
+});
+
+test('Google Analytics requires opt-in and respects withdrawal', () => {
+  const vm = require('node:vm');
+  const code = fs.readFileSync(path.join(ROOT, 'js/analytics.js'), 'utf8');
+  let choice;
+  const scripts = [];
+  const buttons = {};
+  const panel = { style: {},
+    setAttribute() {},
+    replaceChildren() {},
+    append(button) { buttons[button.textContent] = button.onclick; }
+  };
+  const context = {
+    window: {},
+    location: { hostname: 'downitup.com', reload() {} },
+    localStorage: { getItem: () => choice, setItem: (_, value) => { choice = value; } },
+    document: {
+      createElement: tag => tag === 'aside' ? panel : { style: {} },
+      body: { append() {} },
+      head: { append(script) { scripts.push(script.src); } }
+    }
+  };
+  vm.runInNewContext(code, context);
+  buttons.Decline();
+  vm.runInNewContext(code, context);
+  assert.equal(scripts.length, 0);
+  buttons['Google Analytics settings']();
+  buttons.Allow();
+  assert.deepEqual(scripts, ['https://www.googletagmanager.com/gtag/js?id=G-X2M66B4BTC']);
+  buttons['Google Analytics settings']();
+  buttons.Decline();
+  assert.equal(context.window['ga-disable-G-X2M66B4BTC'], true);
+  assert.equal(choice, 'no');
+});
